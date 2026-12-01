@@ -54,7 +54,7 @@ python -m pytest -q
 - Course: Programming for Machine Learning
 - Project number: 1
 - Project name: Movie Recommender
-- Repository URL: Pending
+- Repository URL: https://github.com/2457493000-prog/frame-movie-recommender
 
 ## File Overview and Team Responsibilities
 
