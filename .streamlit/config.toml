@@ -1,0 +1,18 @@
+# These defaults color built-in Streamlit widgets. Custom elements such as movie cards
+# get their styles from assets/style.css.
+[theme]
+base = "dark"
+primaryColor = "#e5bd75"
+backgroundColor = "#101318"
+secondaryBackgroundColor = "#191e26"
+textColor = "#f2efe7"
+font = "sans serif"
+# Bind the server to this computer. The desktop launchers override headless mode so a
+# browser opens on startup.
+[server]
+address = "127.0.0.1"
+headless = true
+showEmailPrompt = false
+# This setting controls Streamlit's anonymous usage statistics.
+[browser]
+gatherUsageStats = false

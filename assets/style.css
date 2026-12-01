@@ -1,0 +1,106 @@
+/* AI-authored visual design. Film imagery belongs to its respective owners. */
+/* Load the two font families. The fallback fonts below are used while a web font is unavailable. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+html,body,[class*="css"],.stApp {font-family:'DM Sans',sans-serif;}
+.stApp {background:#101318;}
+.stMainBlockContainer {max-width:1500px;padding:2rem 3.4rem 4rem;}
+header[data-testid="stHeader"] {background:transparent;}
+/* These selectors target Streamlit's sidebar container. The .brand rules below style the FRAME lettering inside it. */
+[data-testid="stSidebar"] {background:#14181e;border-right:1px solid #ffffff0e;}
+[data-testid="stSidebar"]>div:first-child {padding-top:2rem;}
+h1,h2,h3 {letter-spacing:-.025em;}
+h2 {font-family:'Playfair Display',Georgia,serif!important;font-size:1.8rem!important;font-weight:500!important;}
+h3 {font-family:'Playfair Display',Georgia,serif!important;font-weight:500!important;}
+[data-testid="stAppDeployButton"] {display:none;}
+.brand {color:#ece8dd;font-size:29px;letter-spacing:8px;font-weight:600;padding:0 0 3px;}
+.brand span {color:#e5bd75;}
+.brand-sub {font-size:10px;letter-spacing:2.5px;color:#7b8793;padding-bottom:26px;}
+.eyebrow {font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#d4b575;font-weight:600;}
+/* The page name and date share one row. Space between the two pushes the date to the other end. */
+.topline {display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;padding:0 0 20px;margin-bottom:25px;color:#89939f;font-size:12px;letter-spacing:.04em;}
+.topline b {color:#e9e5dc;font-weight:500;}
+/* app.py assigns the hero class to the homepage banner. Cover fills the banner with its background image. */
+.hero {background-size:cover;background-position:center;position:relative;border:1px solid #ffffff13;border-radius:16px;min-height:330px;padding:44px 40px;margin-bottom:5px;overflow:hidden;}
+.hero h1 {font-family:'Playfair Display',Georgia,serif;font-size:clamp(35px,3.7vw,57px);line-height:1.12;font-weight:500;color:#f5f1e6;margin:17px 0;max-width:650px;}
+/* Only the text inside an em tag in the banner heading gets this gold italic style. */
+.hero h1 em {font-style:italic;color:#ddc394;}
+.hero p {font-size:13px;line-height:1.8;color:#b9c5c7;max-width:415px;}
+.hero-credit {position:absolute;bottom:23px;right:25px;font-size:9px;letter-spacing:2px;color:#d4ddd5;}
+/* The welcome slide sets the height. Hidden slides keep their layout during a horizontal transition. */
+.frame-reel {position:relative;isolation:isolate;overflow:hidden;border-radius:16px;margin-bottom:5px;}
+.reel-stage {position:relative;overflow:hidden;}
+.reel-stage > .hero {margin:0;}
+.reel-stage > [hidden] {display:block!important;visibility:hidden;pointer-events:none;}
+.reel-film {position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#111a21;}
+.reel-film::before,.reel-film::after {content:"";position:absolute;inset:0;z-index:-1;}
+.reel-film::before {background:var(--art) center 38%/cover;filter:blur(14px);transform:scale(1.1);}
+.reel-film::after {background:linear-gradient(100deg,#0c141bf5 6%,#0d171dd6 48%,#0d171d66);}
+.reel-caption {position:absolute;left:4%;top:50%;transform:translateY(-50%);width:52%;}
+.reel-caption h2 {font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(23px,3.5vw,52px)!important;
+  line-height:1.12;color:#f5f1e6;margin:12px 0;padding:0;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.reel-caption p {font-size:13px;color:#c3cdd0;margin:0;}
+.reel-film img {position:absolute;right:3%;top:5%;width:36%;height:90%;object-fit:contain;}
+.reel-controls {position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+  gap:2px;padding:2px 5px;background:#0c141cdc;color:#f5f1e6;border:1px solid #ffffff32;border-radius:20px;}
+.reel-controls[hidden] {display:none;}
+.reel-controls button {appearance:none;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:50%;
+  min-width:30px;height:28px;line-height:1;font-size:19px;}
+.reel-controls button:last-child {font-size:13px;}
+.reel-controls button:hover,.reel-controls button:focus-visible {background:#ffffff25;}
+.reel-controls output {font:12px/1 sans-serif;font-variant-numeric:tabular-nums;color:#f5f1e6;white-space:nowrap;}
+.section-note {color:#8893a0;font-size:12px;line-height:1.6;margin-top:-10px;margin-bottom:14px;}
+/* The same film-card styles apply to search results, homepage recommendations and saved lists. */
+.film-card {margin:0;position:relative;}
+.poster {width:100%;aspect-ratio:2/3;border-radius:9px;object-fit:cover;display:block;box-shadow:0 10px 24px #0004;transition:transform .25s;}
+.film-card:hover .poster {transform:translateY(-4px);}
+/* poster_markup() returns a poster-art block when an image is missing. The gradient fills the same 2:3 space as a poster. */
+/* Pending cards reserve the same poster, caption and button space as finished cards. */
+.poster-placeholder {
+    width:100%;aspect-ratio:2/3;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#252c34,#1a2027);color:#b7c0c9;font-size:12px;
+}
+.poster-slot.loading .poster-placeholder span {animation:poster-pulse 1.5s ease-in-out infinite alternate;}
+@keyframes poster-pulse {to {opacity:.5;}}
+@media(prefers-reduced-motion:reduce) {.poster-slot.loading .poster-placeholder span {animation:none;}}
+.slot-lines {height:8rem;padding-top:12px;box-sizing:border-box;}
+.slot-lines::before,.slot-lines::after {
+    content:"";display:block;height:6px;border-radius:3px;background:#29313a;width:70%;
+}
+.slot-lines::after {width:42%;margin-top:8px;}
+.poster-art {width:100%;aspect-ratio:2/3;border-radius:9px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(155deg,#284858,#121b25 65%,#685b44);box-sizing:border-box;}
+.poster-art:before {content:'';position:absolute;width:150px;height:150px;border:1px solid #d8ba7644;border-radius:50%;top:12%;left:20%;box-shadow:0 0 80px #dfbe6222;}
+.poster-art .art-year {position:absolute;top:20px;font-size:10px;letter-spacing:4px;color:#d6c9ac;}
+.poster-art strong {font-family:Georgia,serif;font-size:clamp(14px,1.5vw,24px);line-height:1.2;color:#e6e0d0;z-index:1;overflow-wrap:anywhere;}
+.poster-art small {font-size:8px;letter-spacing:2px;color:#b7aa86;margin-top:14px;z-index:1;}
+.film-title {color:#e4e5e4;font-size:13px;font-weight:600;margin:12px 0 5px;line-height:1.35;min-height:35px;}
+.film-meta {color:#88939c;font-size:10px;line-height:1.7;min-height:33px;}
+.film-meta .score {color:#dabc7e;}
+/* The anniversary panel places the calendar tile and its description next to each other. */
+.day-card {display:flex;gap:22px;align-items:center;background:linear-gradient(115deg,#222522,#191e23);border:1px solid #d9bb7130;border-radius:12px;padding:22px 26px;margin-top:10px;}
+.calendar {flex:0 0 66px;min-width:66px;box-sizing:border-box;border:1px solid #d9bb7150;border-radius:7px;text-align:center;padding:8px 10px;color:#ddc38e;white-space:nowrap;}
+.calendar small {display:block;font-size:9px;letter-spacing:2px;}
+.calendar strong {font-family:Georgia,serif;font-size:32px;line-height:1.1;}
+.day-card h3 {font-family:Georgia,serif;font-size:23px;font-weight:400;margin:4px 0 7px;padding:0;}
+.day-card p {margin:0;color:#9da59e;font-size:12px;line-height:1.6;}
+.divider {border-top:1px solid #ffffff12;margin:28px 0 20px;}
+.footer {color:#66727f;font-size:10px;line-height:1.8;margin-top:45px;border-top:1px solid #ffffff10;padding-top:18px;}
+.account-note {font-size:12px;color:#8a96a4;line-height:1.7;margin:12px 0;}
+.detail-title {font-family:Georgia,serif;font-size:42px;line-height:1.15;margin:12px 0;}
+/* Style Streamlit's existing buttons. The primary style marks actions such as the selected page in the sidebar. */
+div.stButton>button {border-radius:7px;font-size:12px;min-height:36px;transition:.2s;border-color:#ffffff1c;}
+div.stButton>button:hover {border-color:#d4b575;color:#e9ce96;}
+div.stButton>button[kind="primary"] {color:#201d17;font-weight:600;background:#dfbd80;border-color:#dfbd80;}
+[data-testid="stSidebar"] div.stButton>button {text-align:left;justify-content:flex-start;min-height:42px;}
+[data-testid="stCaptionContainer"] {font-size:11px;color:#8a96a4;}
+/* Media queries change the layout as the screen narrows. The final rule wraps rows of film cards into two columns on phones. */
+@media(max-width:1100px) {.stMainBlockContainer {padding:2rem 1.8rem 3rem;}.poster-art{padding:12px;}.poster-art small{letter-spacing:1px;font-size:7px;}}
+@media(max-width:900px) {.stMainBlockContainer {padding:1.5rem 1.2rem 3rem;}.hero {padding:28px 25px;min-height:310px;}.hero h1{font-size:40px;}.hero-credit{display:none;}.day-card{padding:18px;}.topline{font-size:10px;}}
+@media(prefers-reduced-motion:reduce) {*{transition:none!important;}}
+@media(max-width:640px) {
+  [data-testid="stHorizontalBlock"]:has(.film-card) {flex-wrap:wrap!important;gap:1rem!important;}
+  [data-testid="stHorizontalBlock"]:has(.film-card)>[data-testid="stColumn"] {flex:0 0 calc(50% - .5rem)!important;width:calc(50% - .5rem)!important;min-width:0!important;}
+  .detail-poster {max-width:240px;margin:auto;}
+  .hero h1{font-size:34px;}.topline{gap:12px;}.day-card{gap:15px;}.day-card h3{font-size:20px;}
+  .poster-art strong{font-size:20px;}
+}

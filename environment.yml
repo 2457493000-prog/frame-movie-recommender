@@ -1,0 +1,19 @@
+# AI-assisted Conda environment for macOS (Apple Silicon) and Windows (x64).
+name: p4ml
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - streamlit==1.67.0
+      - pandas==2.3.3
+      - 'numpy==2.5.3; sys_platform == "darwin"'
+      - 'numpy==2.4.6; sys_platform != "darwin"'
+      - 'pillow==12.3.0; sys_platform == "darwin"'
+      - 'pillow==13.0.0; sys_platform != "darwin"'
+      - requests==2.34.2
+      - python-dotenv==1.2.4
+      - sentence-transformers==5.7.0
+      - tzdata==2026.6
+      - pytest==9.2.0
